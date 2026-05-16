@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Deliciu's Burger &amp; Espetinhos - Faça seu Pedido</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+<main>
+
+    <!-- ══ CABEÇALHO / LOGO ══ -->
+    <div class="container">
+        <div class="header">
+            <div class="logo-container">
+                <img src="logo.png" alt="Logo Deliciu's" class="logo-img">
+                <div>
+                    <div class="logo-text">DELICIU'S</div>
+                    <div class="subtitle">Burger &amp; Espetinhos</div>
+                    <div class="tagline">Sabor Autêntico desde 2022</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ══ MENU ══ -->
+    <div class="container">
+
+        <!-- Hambúrguers Tradicionais -->
+        <div class="menu-section">
+            <h2 class="section-title">🍔 HAMBÚRGUERS TRADICIONAIS</h2>
+            <div class="menu-grid" id="burgers">
+                <div class="menu-item">
+                    <div class="item-name">X-Burger</div>
+                    <div class="item-description">PÃO, MAIONESE, HAMBÚRGUER, PRESUNTO E QUEIJO</div>
+                    <div class="item-price">R$ 12,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('X-Burger', -1)">-</button>
+                        <span class="quantity-display" id="qty-X-Burger">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('X-Burger', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">X-Salada</div>
+                    <div class="item-description">PÃO, MAIONESE, HAMBÚRGUER, ALFACE, TOMATE, PRESUNTO E QUEIJO</div>
+                    <div class="item-price">R$ 14,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Salada', -1)">-</button>
+                        <span class="quantity-display" id="qty-Salada">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Salada', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">X-Bacon</div>
+                    <div class="item-description">PÃO, MAIONESE, HAMBÚRGUER, BACON, ALFACE, TOMATE, PRESUNTO E QUEIJO</div>
+                    <div class="item-price">R$ 16,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('X-Bacon', -1)">-</button>
+                        <span class="quantity-display" id="qty-X-Bacon">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('X-Bacon', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">X-Frango</div>
+                    <div class="item-description">PÃO, MAIONESE, HAMBÚRGUER, FRANGO, ALFACE, TOMATE, PRESUNTO E QUEIJO</div>
+                    <div class="item-price">R$ 16,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('X-Frango', -1)">-</button>
+                        <span class="quantity-display" id="qty-X-Frango">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('X-Frango', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">X-Calabresa</div>
+                    <div class="item-description">PÃO, MAIONESE, HAMBÚRGUER, CALABRESA, ALFACE, TOMATE, PRESUNTO E QUEIJO</div>
+                    <div class="item-price">R$ 16,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('X-Calabresa', -1)">-</button>
+                        <span class="quantity-display" id="qty-X-Calabresa">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('X-Calabresa', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">X-Egg</div>
+                    <div class="item-description">PÃO, MAIONESE, HAMBÚRGUER, OVO, ALFACE, TOMATE, PRESUNTO E QUEIJO</div>
+                    <div class="item-price">R$ 16,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('X-Egg', -1)">-</button>
+                        <span class="quantity-display" id="qty-X-Egg">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('X-Egg', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">X-Coração</div>
+                    <div class="item-description">PÃO, MAIONESE, HAMBÚRGUER, CORAÇÃO, ALFACE, TOMATE, PRESUNTO E QUEIJO</div>
+                    <div class="item-price">R$ 18,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('X-Coração', -1)">-</button>
+                        <span class="quantity-display" id="qty-X-Coração">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('X-Coração', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">X-Tudo</div>
+                    <div class="item-description">PÃO, MAIONESE, HAMBÚRGUER, CORAÇÃO, CALABRESA, OVO, FRANGO, ALFACE, TOMATE, PRESUNTO E QUEIJO</div>
+                    <div class="item-price">R$ 24,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('X-Tudo', -1)">-</button>
+                        <span class="quantity-display" id="qty-X-Tudo">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('X-Tudo', 1)">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Adicionais -->
+        <div class="menu-section">
+            <h2 class="section-title">➕ Adicionais</h2>
+            <div class="menu-grid" id="Adicional">
+                <div class="menu-item">
+                    <div class="item-name">Hambúrguer</div>
+                    <div class="item-price">R$ 3,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Hamburguer', -1)">-</button>
+                        <span class="quantity-display" id="qty-Hamburguer">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Hamburguer', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Bacon</div>
+                    <div class="item-price">R$ 2,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Bacon-adc', -1)">-</button>
+                        <span class="quantity-display" id="qty-Bacon-adc">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Bacon-adc', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Frango</div>
+                    <div class="item-price">R$ 2,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Frango-adc', -1)">-</button>
+                        <span class="quantity-display" id="qty-Frango-adc">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Frango-adc', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Calabresa</div>
+                    <div class="item-price">R$ 2,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Calabresa-adc', -1)">-</button>
+                        <span class="quantity-display" id="qty-Calabresa-adc">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Calabresa-adc', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Coração</div>
+                    <div class="item-price">R$ 4,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Coracao-adc', -1)">-</button>
+                        <span class="quantity-display" id="qty-Coracao-adc">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Coracao-adc', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Batata</div>
+                    <div class="item-description">(150g)</div>
+                    <div class="item-price">R$ 4,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Batata', -1)">-</button>
+                        <span class="quantity-display" id="qty-Batata">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Batata', 1)">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Linha Gold -->
+        <div class="menu-section">
+            <h2 class="section-title">⭐ Deliciu's — Linha Gold</h2>
+            <div class="menu-grid" id="Linhagold">
+                <div class="menu-item">
+                    <div class="item-name">Deliciu's Burguer</div>
+                    <div class="item-description">PÃO BRIOCHE, MAIONESE DA CASA, 2 HAMBÚRGUERS ARTESANAIS, CHEDDAR, MOLHO BARBECUE E CEBOLA CARAMELIZADA</div>
+                    <div class="item-price">R$ 20,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Deliciu´s-burguer', -1)">-</button>
+                        <span class="quantity-display" id="qty-Deliciu´s-burguer">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Deliciu´s-burguer', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Deliciu's Salada</div>
+                    <div class="item-description">PÃO BRIOCHE, MAIONESE DA CASA, 2 HAMBÚRGUERS ARTESANAIS, CHEDDAR, ALFACE, TOMATE, MOLHO BARBECUE E CEBOLA CARAMELIZADA</div>
+                    <div class="item-price">R$ 22,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Deliciu´s-Salada', -1)">-</button>
+                        <span class="quantity-display" id="qty-Deliciu´s-Salada">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Deliciu´s-Salada', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Deliciu's Pepperoni</div>
+                    <div class="item-description">PÃO BRIOCHE, MAIONESE DA CASA, 2 HAMBÚRGUERS ARTESANAIS, CHEDDAR, PEPPERONI, ALFACE, TOMATE, MOLHO BARBECUE E CEBOLA CARAMELIZADA</div>
+                    <div class="item-price">R$ 32,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Deliciu´s-Pepperoni', -1)">-</button>
+                        <span class="quantity-display" id="qty-Deliciu´s-Pepperoni">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Deliciu´s-Pepperoni', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Deliciu's Frango</div>
+                    <div class="item-description">PÃO BRIOCHE, MAIONESE DA CASA, 2 HAMBÚRGUERS ARTESANAIS, CHEDDAR, Frango, ALFACE, TOMATE, MOLHO BARBECUE E CEBOLA CARAMELIZADA</div>
+                    <div class="item-price">R$ 28,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Deliciu´s-Frango', -1)">-</button>
+                        <span class="quantity-display" id="qty-Deliciu´s-Frango">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Deliciu´s-Frango', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Deliciu's Bacon</div>
+                    <div class="item-description">PÃO BRIOCHE, MAIONESE DA CASA, 2 HAMBÚRGUERS ARTESANAIS, CHEDDAR, BACON, ALFACE, TOMATE, MOLHO BARBECUE E CEBOLA CARAMELIZADA</div>
+                    <div class="item-price">R$ 28,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Deliciu´s-Bacon', -1)">-</button>
+                        <span class="quantity-display" id="qty-Deliciu´s-Bacon">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Deliciu´s-Bacon', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Deliciu's Picanha</div>
+                    <div class="item-description">PÃO BRIOCHE, MAIONESE DA CASA, 2 HAMBÚRGUERS ARTESANAIS, CHEDDAR, PICANHA, ALFACE, TOMATE, MOLHO BARBECUE E CEBOLA CARAMELIZADA</div>
+                    <div class="item-price">R$ 30,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Deliciu´s-Picanha', -1)">-</button>
+                        <span class="quantity-display" id="qty-Deliciu´s-Picanha">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Deliciu´s-Picanha', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Deliciu's Mignon</div>
+                    <div class="item-description">PÃO BRIOCHE, MAIONESE DA CASA, 2 HAMBÚRGUERS ARTESANAIS, CHEDDAR, MIGNON, ALFACE, TOMATE, MOLHO BARBECUE E CEBOLA CARAMELIZADA</div>
+                    <div class="item-price">R$ 30,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Deliciu´s-Mignon', -1)">-</button>
+                        <span class="quantity-display" id="qty-Deliciu´s-Mignon">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Deliciu´s-Mignon', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Deliciu's Coração</div>
+                    <div class="item-description">PÃO BRIOCHE, MAIONESE DA CASA, 2 HAMBÚRGUERS ARTESANAIS, CHEDDAR, CORAÇÃO, ALFACE, TOMATE, MOLHO BARBECUE E CEBOLA CARAMELIZADA</div>
+                    <div class="item-price">R$ 28,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Deliciu´s-Coracao', -1)">-</button>
+                        <span class="quantity-display" id="qty-Deliciu´s-Coracao">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Deliciu´s-Coracao', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Deliciu's Super</div>
+                    <div class="item-description">PÃO BRIOCHE, MAIONESE DA CASA, 2 HAMBÚRGUERS ARTESANAIS, FILÉ DE FRANGO, OVO, CALABRESA, BACON, ALFACE, TOMATE, CHEDDAR, MOLHO BARBECUE E CEBOLA CARAMELIZADA</div>
+                    <div class="item-price">R$ 37,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Deliciu´s-Super', -1)">-</button>
+                        <span class="quantity-display" id="qty-Deliciu´s-Super">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Deliciu´s-Super', 1)">+</button>
+                    </div>
+                </div>
+            </div>
+            <h3 class="section-title" style="font-size:1rem; margin-top:15px;">🍟 TODOS OS LANCHES DA LINHA GOLD ACOMPANHAM (150g) DE BATATA FRITA</h3>
+        </div>
+
+        <!-- Lomitos -->
+        <div class="menu-section">
+            <h2 class="section-title">🌯 Lomitos</h2>
+            <div class="menu-grid" id="lomito">
+                <div class="menu-item">
+                    <div class="item-name">Lomito Carne</div>
+                    <div class="item-description">PÃO SÍRIO, CARNE, BATATA FRITA, PASTA DE ALHO, ALFACE, TOMATE, PICLES, CEBOLA ROXA</div>
+                    <div class="item-price">R$ 20,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('lomito-carne', -1)">-</button>
+                        <span class="quantity-display" id="qty-lomito-carne">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('lomito-carne', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Lomito Frango</div>
+                    <div class="item-description">PÃO SÍRIO, FRANGO, BATATA FRITA, PASTA DE ALHO, ALFACE, TOMATE, PICLES, CEBOLA ROXA</div>
+                    <div class="item-price">R$ 20,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('lomito-Frango', -1)">-</button>
+                        <span class="quantity-display" id="qty-lomito-Frango">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('lomito-Frango', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Lomito Misto</div>
+                    <div class="item-description">PÃO SÍRIO, FRANGO, CARNE, BATATA FRITA, PASTA DE ALHO, ALFACE, TOMATE, PICLES, CEBOLA ROXA</div>
+                    <div class="item-price">R$ 24,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('lomito-Misto', -1)">-</button>
+                        <span class="quantity-display" id="qty-lomito-Misto">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('lomito-Misto', 1)">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trios -->
+        <div class="menu-section">
+            <h2 class="section-title">🍽️ Trio</h2>
+            <div class="menu-grid" id="trio">
+                <div class="menu-item">
+                    <div class="item-name">Trio Frango</div>
+                    <div class="item-description">FRANGO (1kg), BATATA (500g), POLENTA (500g) ou MANDIOCA (500g)</div>
+                    <div class="item-price">R$ 60,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('frango-trio', -1)">-</button>
+                        <span class="quantity-display" id="qty-frango-trio">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('frango-trio', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Trio Calabresa</div>
+                    <div class="item-description">CALABRESA (500g), BATATA (500g), POLENTA (500g) ou MANDIOCA (500g)</div>
+                    <div class="item-price">R$ 65,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('calabresa-trio', -1)">-</button>
+                        <span class="quantity-display" id="qty-calabresa-trio">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('calabresa-trio', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Trio Tilápia</div>
+                    <div class="item-description">TILÁPIA (500g), BATATA (500g), POLENTA (500g) ou MANDIOCA (500g)</div>
+                    <div class="item-price">R$ 80,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Tilapia-trio', -1)">-</button>
+                        <span class="quantity-display" id="qty-Tilapia-trio">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Tilapia-trio', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Trio Picanha</div>
+                    <div class="item-description">PICANHA (500g), BATATA (500g), POLENTA (500g) ou MANDIOCA (500g)</div>
+                    <div class="item-price">R$ 90,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('picanha-trio', -1)">-</button>
+                        <span class="quantity-display" id="qty-picanha-trio">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('picanha-trio', 1)">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bebidas -->
+        <div class="menu-section">
+            <h2 class="section-title">🥤 BEBIDAS</h2>
+            <div class="menu-grid" id="bebidas">
+                <div class="menu-item">
+                    <div class="item-name">Coca-Cola</div>
+                    <div class="item-description">(350ml)</div>
+                    <div class="item-price">R$ 5,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('refrigerante', -1)">-</button>
+                        <span class="quantity-display" id="qty-refrigerante">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('refrigerante', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Fanta Uva</div>
+                    <div class="item-description">(350ml)</div>
+                    <div class="item-price">R$ 5,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Fanta-uva', -1)">-</button>
+                        <span class="quantity-display" id="qty-Fanta-uva">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Fanta-uva', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Fanta Laranja</div>
+                    <div class="item-description">(350ml)</div>
+                    <div class="item-price">R$ 5,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Fanta-laranja', -1)">-</button>
+                        <span class="quantity-display" id="qty-Fanta-laranja">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Fanta-laranja', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Guaraná</div>
+                    <div class="item-description">(350ml)</div>
+                    <div class="item-price">R$ 5,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('GUARANA-LATA', -1)">-</button>
+                        <span class="quantity-display" id="qty-GUARANA-LATA">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('GUARANA-LATA', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Coca-Cola Zero</div>
+                    <div class="item-description">(350ml)</div>
+                    <div class="item-price">R$ 5,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('coca-zero', -1)">-</button>
+                        <span class="quantity-display" id="qty-coca-zero">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('coca-zero', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Coca-Cola</div>
+                    <div class="item-description">(1 Litro)</div>
+                    <div class="item-price">R$ 10,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('coca-1l', -1)">-</button>
+                        <span class="quantity-display" id="qty-coca-1l">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('coca-1l', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Coca-Cola Zero</div>
+                    <div class="item-description">(1 Litro)</div>
+                    <div class="item-price">R$ 10,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('coca-1l-zero', -1)">-</button>
+                        <span class="quantity-display" id="qty-coca-1l-zero">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('coca-1l-zero', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Coca-Cola</div>
+                    <div class="item-description">(2 Litros)</div>
+                    <div class="item-price">R$ 15,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('coca-2L', -1)">-</button>
+                        <span class="quantity-display" id="qty-coca-2L">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('coca-2L', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Coca-Cola Zero</div>
+                    <div class="item-description">(2 Litros)</div>
+                    <div class="item-price">R$ 15,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('coca-2L-Zero', -1)">-</button>
+                        <span class="quantity-display" id="qty-coca-2L-Zero">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('coca-2L-Zero', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Guaraná</div>
+                    <div class="item-description">(2 Litros)</div>
+                    <div class="item-price">R$ 14,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('guarana-2L', -1)">-</button>
+                        <span class="quantity-display" id="qty-guarana-2L">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('guarana-2L', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Fanta Laranja</div>
+                    <div class="item-description">(2 Litros)</div>
+                    <div class="item-price">R$ 13,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Fanta-laranja-2L', -1)">-</button>
+                        <span class="quantity-display" id="qty-Fanta-laranja-2L">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Fanta-laranja-2L', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Fanta Uva</div>
+                    <div class="item-description">(2 Litros)</div>
+                    <div class="item-price">R$ 13,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('guarana-2L-Zero', -1)">-</button>
+                        <span class="quantity-display" id="qty-guarana-2L-Zero">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('guarana-2L-Zero', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Sprite</div>
+                    <div class="item-description">(2 Litros)</div>
+                    <div class="item-price">R$ 13,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Sprite-2L', -1)">-</button>
+                        <span class="quantity-display" id="qty-Sprite-2L">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Sprite-2L', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Suco Prast</div>
+                    <div class="item-description">(900ml)</div>
+                    <div class="item-price">R$ 15,00</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('Suco', -1)">-</button>
+                        <span class="quantity-display" id="qty-Suco">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('Suco', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Água Mineral</div>
+                    <div class="item-description">(500ml)</div>
+                    <div class="item-price">R$ 3,50</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('agua', -1)">-</button>
+                        <span class="quantity-display" id="qty-agua">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('agua', 1)">+</button>
+                    </div>
+                </div>
+                <div class="menu-item">
+                    <div class="item-name">Água Mineral c/ Gás</div>
+                    <div class="item-description">(500ml)</div>
+                    <div class="item-price">R$ 3,50</div>
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="changeQuantity('agua-gas', -1)">-</button>
+                        <span class="quantity-display" id="qty-agua-gas">0</span>
+                        <button class="quantity-btn" onclick="changeQuantity('agua-gas', 1)">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ══ FORMULÁRIO DE PEDIDO ══ -->
+        <div class="order-form">
+            <div class="order-summary" id="orderSummary">
+                <div class="summary-title">📋 Resumo do Pedido</div>
+                <div class="empty-cart" id="emptyCart">Seu carrinho está vazio</div>
+                <div id="summaryItems"></div>
+                <div class="summary-total" id="totalAmount" style="display: none;">
+                    Total: R$ <span id="totalValue">0,00</span>
+                </div>
+            </div>
+
+            <form id="orderForm">
+                <h2 class="section-title">📋 Dados do Pedido</h2>
+
+                <!-- ══ TIPO DE PEDIDO ══ -->
+                <div class="form-group">
+                    <label>Tipo de Pedido *</label>
+                    <div class="delivery-type-options">
+                        <label class="delivery-type-option" id="label-entrega">
+                            <input type="radio" name="orderType" value="entrega" id="tipo-entrega" required />
+                            <span class="delivery-type-icon">🛵</span>
+                            <span class="delivery-type-text">Entrega</span>
+                        </label>
+                        <label class="delivery-type-option" id="label-retirada">
+                            <input type="radio" name="orderType" value="retirada" id="tipo-retirada" />
+                            <span class="delivery-type-icon">🏠</span>
+                            <span class="delivery-type-text">Retirar no Local</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerName">Nome Completo *</label>
+                    <input type="text" id="customerName" name="customerName" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPhone">Telefone/WhatsApp *</label>
+                    <input type="tel" id="customerPhone" name="customerPhone" required placeholder="(45) 99999-9999" />
+                </div>
+
+                <!-- ══ CAMPOS DE ENDEREÇO (só aparece para Entrega) ══ -->
+                <div id="addressFields" style="display:none;">
+                <div class="form-group">
+                    <label for="street">Rua *</label>
+                    <input type="text" id="street" name="street" />
+                </div>
+
+                <div class="form-group">
+                    <label for="number">Número *</label>
+                    <input type="text" id="number" name="number" />
+                </div>
+
+                <div class="form-group">
+                    <label for="neighborhood">Bairro *</label>
+                    <input list="lista-bairros" id="neighborhood" name="neighborhood" placeholder="Digite ou selecione..." required />
+                    <datalist id="lista-bairros">
+                        <option value="Aeroporto"><option value="Alto Boa Vista"><option value="Aparecidinha">
+                        <option value="Arroio Dourado"><option value="Bubas"><option value="Bevely Falls Park">
+                        <option value="Campos Iguaçu"><option value="Centro"><option value="Conj B">
+                        <option value="Cidade Nova"><option value="Cohiguaçu"><option value="Conj Libra">
+                        <option value="Cohapar"><option value="conj Plaza"><option value="Cognopolis">
+                        <option value="Gleba Guarani"><option value="Lot Jd das Oliveira"><option value="Lot Witt">
+                        <option value="Lot San Cateano"><option value="Museu de Cera"><option value="Mata Verde">
+                        <option value="Morumbi"><option value="Multirão"><option value="Marco das 3F">
+                        <option value="Portal da Foz"><option value="Parq. das Aves"><option value="Imperatriz">
+                        <option value="Monjolo"><option value="Ouro Verde"><option value="Pilar Campestre">
+                        <option value="Presidente 1"><option value="Presidente 2"><option value="profilurb´s">
+                        <option value="1° de Maio"><option value="Remanso Grande"><option value="Sol de Maio">
+                        <option value="Shop Catuai"><option value="Shop Jl"><option value="Terra Alfha 1 e 2">
+                        <option value="Tres Lagoas"><option value="Tres Pinheiro"><option value="Vila A">
+                        <option value="Vila B"><option value="Vila Adriana 1 e 2"><option value="Vila Anita Garibaldi">
+                        <option value="Vila Boa Esperança"><option value="Vila Borges"><option value="Vila Brasilia">
+                        <option value="Vila Carima"><option value="Vila C Nova e Velha"><option value="Vila Macaranã">
+                        <option value="Vila Matilde"><option value="Vila Paraguaia"><option value="vila Pérola">
+                        <option value="Vila Portes"><option value="Vila Shallon"><option value="Vila Yolanda">
+                        <option value="Vila Florata"><option value="Vila Militar"><option value="Vila Vitorassi">
+                        <option value="Jd Acaray"><option value="Jd Alice"><option value="Jd Almada">
+                        <option value="Jd Alvorada"><option value="Jd Almazonas"><option value="Jd América">
+                        <option value="Jd Atlantis"><option value="Jd Ana Cristina"><option value="Jd Apora">
+                        <option value="Jd Bandeirantes"><option value="Jd Belvedere"><option value="Jd Bourbon">
+                        <option value="Jd Boa Vista"><option value="Jd Buenos Aires"><option value="Jd California">
+                        <option value="Jd Canada"><option value="Jd Cataratas"><option value="Jd Central">
+                        <option value="Jd Cedro"><option value="Jd Claudia"><option value="Jd Cohiguaçu">
+                        <option value="Jd Coiaba"><option value="Jd Colombeli"><option value="Jd Copacabana">
+                        <option value="Jd Curitibano"><option value="Jd Cristina"><option value="Jd das Flores">
+                        <option value="Jd das Nações"><option value="Jd das Palmeiras"><option value="Jd Dom Pedro">
+                        <option value="Jd Don Giovane"><option value="Jd Don Giuseppe"><option value="Jd Dona Amanda">
+                        <option value="Jd Dona Fátima"><option value="Jd Dourado"><option value="Jd Duarte">
+                        <option value="Jd Eldorado"><option value="Jd Eliza 1 e 2"><option value="Jd Esmeralda 1 e 2">
+                        <option value="Jd Estrela"><option value="Jd Europa"><option value="Jd Evagélico">
+                        <option value="Jd Festugato"><option value="Jd Floresta"><option value="Jd Guaíra">
+                        <option value="Jd Guarapuava 1 e 2"><option value="Jd Lara"><option value="Jd Iguaçu">
+                        <option value="Jd italia"><option value="Jd Itamaraty"><option value="Jd Jupira">
+                        <option value="Jd Karla"><option value="Jd Lancaster"><option value="Jd Lindoia">
+                        <option value="Jd Laranjeira"><option value="Jd Manaus"><option value="Jd Morenitas 1 e 2">
+                        <option value="Jd Nacional"><option value="Jd Naipi"><option value="Jd Niterói">
+                        <option value="Jd Nova Andradina"><option value="Jd Novo Horizonte"><option value="Jd Ooriente">
+                        <option value="Jd Panorama 1 e 2"><option value="Jd Porto Belo"><option value="Jd Paraná">
+                        <option value="Jd Patriarca"><option value="Jd Petrópolis"><option value="Jd Polo Centro">
+                        <option value="Jd São Luiz"><option value="Jd Santa Rita"><option value="Jd São Miguel">
+                        <option value="Jd São Paulo"><option value="Jd São Sebastião"><option value="JD São rafael">
+                        <option value="Jd São Roque"><option value="Jd Soledade"><option value="Jd Social">
+                        <option value="Jd Taroba"><option value="Jd Tropical"><option value="Jd Universitário">
+                        <option value="Jd Vasco da Gama"><option value="Jd Veranei"><option value="Jd Vitória">
+                    </datalist>
+                    <span id="taxaEntregaTexto">Taxa: R$ 0,00</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="cep">CEP</label>
+                    <input type="text" id="cep" name="cep" placeholder="Ex: 85800-000" />
+                </div>
+                </div><!-- /addressFields -->
+
+                <div class="form-group">
+                    <label for="paymentMethod">Forma de Pagamento *</label>
+                    <div class="payment-options">
+                        <label><input type="radio" name="paymentMethod" value="pix" required /> PIX</label>
+                        <label><input type="radio" name="paymentMethod" value="cartao" /> Cartão</label>
+                        <label><input type="radio" name="paymentMethod" value="dinheiro" /> Dinheiro</label>
+                    </div>
+                </div>
+
+                <div class="form-group" id="changeGroup" style="display: none;">
+                    <label for="changeAmount">Troco para quanto?</label>
+                    <input type="number" id="changeAmount" name="changeAmount" placeholder="Ex: 50.00" step="0.01" />
+                </div>
+
+                <div class="form-group">
+                    <label for="observations">Observações</label>
+                    <textarea id="observations" name="observations" rows="3" placeholder="Ex: Retirar cebola, ponto da carne, no trio se é polenta ou mandioca..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn" disabled>
+                    🚀 Enviar Pedido para WhatsApp
+                </button>
+            </form>
+        </div>
+
+    </div><!-- /container -->
+
+</main>
+
+<!-- ══════════════════════════════════
+     RODAPÉ
+     ══════════════════════════════════ -->
+<footer class="site-footer">
+    <div class="footer-inner">
+
+        <!-- Coluna 1: Marca -->
+        <div class="footer-brand">
+            <img src="logo.png" alt="Logo Deliciu's" class="footer-logo-img" />
+            <div>
+                <div class="footer-logo-text">DELICIU'S</div>
+                <div class="footer-tagline">Burger &amp; Espetinhos</div>
+            </div>
+        </div>
+
+        <!-- Divisor -->
+        <div class="footer-divider"></div>
+
+        <!-- Coluna 2: Contato -->
+        <div class="footer-col">
+            <h4 class="footer-col-title">📞 Redes e Contato</h4>
+            
+            <p class="footer-col-text">
+                <a href="https://wa.me/5545984229611" class="footer-link" target="_blank" rel="noopener">
+                    <i class="fab fa-whatsapp" style="margin-right: 8px;"></i>WhatsApp: (45) 98422-9611
+                </a>
+            </p>
+
+            <p class="footer-col-text">
+                <a href="https://www.instagram.com/delicius_burguer_espetinhos/" class="footer-link" target="_blank" rel="noopener">
+                    <i class="fab fa-instagram" style="margin-right: 8px;"></i>Instagram: @delicius_burguer_espetinhos
+                </a>
+            </p>
+
+            <p class="footer-col-text">
+                <a href="https://web.facebook.com/uniaomorumbi" class="footer-link" target="_blank" rel="noopener">
+                    <i class="fab fa-facebook-f" style="margin-right: 8px;"></i>Facebook: União Morumbi
+                </a>
+            </p>
+        </div>
+
+        <div class="footer-divider"></div>
+
+        <div class="footer-col">
+            <h4 class="footer-col-title">🕐 Horário de Funcionamento</h4>
+            <p class="footer-col-text">Ter – Sex: 19h às 23h</p>
+            <p class="footer-col-text">Sáb – Dom: 19h às 23h</p>
+            <p class="footer-col-text" style="margin-top: 8px; font-weight: bold; color: #ff8c00;">
+                Delivery em Foz do Iguaçu e região.
+            </p>
+        </div>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
